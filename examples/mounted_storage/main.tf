@@ -21,6 +21,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = local.azure_regions[random_integer.region_index.result]
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "e77e411f-b64f-48fa-a734-e3396050b302"
+  }
 }
 
 resource "azurerm_service_plan" "example" {
@@ -40,6 +43,9 @@ resource "azurerm_log_analytics_workspace" "example_production" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "52ca82d9-7ec6-4a83-8725-7a766d686811"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example_development" {
@@ -48,6 +54,9 @@ resource "azurerm_log_analytics_workspace" "example_development" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "a7240da3-6192-4b15-832a-92e002145d4c"
+  }
 }
 
 resource "azurerm_storage_account" "content" {
@@ -57,8 +66,9 @@ resource "azurerm_storage_account" "content" {
   name                     = module.naming.storage_account.name_unique
   resource_group_name      = azurerm_resource_group.example.name
   tags = {
-    module  = "Azure/avm-res-web-site/azurerm"
-    version = "0.17.2"
+    module    = "Azure/avm-res-web-site/azurerm"
+    version   = "0.17.2"
+    yor_trace = "e1643ccf-a842-4a31-98cc-9c70e5bd8d95"
   }
 }
 

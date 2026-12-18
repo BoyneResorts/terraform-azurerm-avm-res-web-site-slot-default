@@ -21,6 +21,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = local.azure_regions[random_integer.region_index.result]
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "3a70cefe-4e69-4255-8fd5-0c770f118ff2"
+  }
 }
 
 resource "azurerm_service_plan" "example" {
@@ -45,6 +48,9 @@ resource "azurerm_storage_account" "example" {
     default_action = "Allow"
     bypass         = ["AzureServices"]
   }
+  tags = {
+    yor_trace = "e5aa47a5-02a7-447e-a894-e4b63b9cd0d1"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example" {
@@ -53,6 +59,9 @@ resource "azurerm_log_analytics_workspace" "example" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "c20192b5-fbb8-4740-b58c-c87e2a86cfef"
+  }
 }
 
 resource "azurerm_application_insights" "example" {
@@ -61,6 +70,9 @@ resource "azurerm_application_insights" "example" {
   name                = "${module.naming.application_insights.name_unique}-existing-resources"
   resource_group_name = azurerm_resource_group.example.name
   workspace_id        = azurerm_log_analytics_workspace.example.id
+  tags = {
+    yor_trace = "334649cd-0336-4114-97bf-0e5fd39ec2d2"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example_staging" {
@@ -69,6 +81,9 @@ resource "azurerm_log_analytics_workspace" "example_staging" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "6100700a-7954-4ffe-9583-a4f00edc1126"
+  }
 }
 
 resource "azurerm_application_insights" "example_staging" {
@@ -77,6 +92,9 @@ resource "azurerm_application_insights" "example_staging" {
   name                = "${module.naming.application_insights.name_unique}-existing-resources-staging"
   resource_group_name = azurerm_resource_group.example.name
   workspace_id        = azurerm_log_analytics_workspace.example_staging.id
+  tags = {
+    yor_trace = "31d877f1-e484-44c4-9e20-449a4bd58fbd"
+  }
 }
 
 module "avm_res_web_site" {
