@@ -21,6 +21,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = local.azure_regions[random_integer.region_index.result]
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "d75c2fbf-68b8-44ba-b3a6-011bba8834df"
+  }
 }
 
 resource "azurerm_service_plan" "example" {
@@ -40,6 +43,9 @@ resource "azurerm_log_analytics_workspace" "example" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "db6b8982-699e-4b2e-a3a7-e0c75cbe1e0a"
+  }
 }
 
 module "avm_res_web_site" {

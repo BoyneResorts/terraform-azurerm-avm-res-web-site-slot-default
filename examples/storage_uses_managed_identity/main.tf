@@ -21,6 +21,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = local.azure_regions[random_integer.region_index.result]
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "afa3f567-08b8-4a3b-8cf4-46d5497d9c62"
+  }
 }
 
 resource "azurerm_service_plan" "example" {
@@ -44,6 +47,9 @@ resource "azurerm_storage_account" "example" {
   network_rules {
     default_action = "Allow"
     bypass         = ["AzureServices"]
+  }
+  tags = {
+    yor_trace = "99001586-e222-4bf8-8b8a-9daa7ec3e468"
   }
 }
 

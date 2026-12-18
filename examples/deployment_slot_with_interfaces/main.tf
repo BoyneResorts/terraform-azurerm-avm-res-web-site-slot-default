@@ -21,6 +21,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = local.azure_regions[random_integer.region_index.result]
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "1d98621d-fc0c-4d05-abbf-ba2e534cf4c7"
+  }
 }
 
 resource "azurerm_service_plan" "example" {
@@ -45,6 +48,9 @@ resource "azurerm_storage_account" "example" {
     default_action = "Allow"
     bypass         = ["AzureServices"]
   }
+  tags = {
+    yor_trace = "aec6c2aa-45c4-4655-a9fb-0e45abf00737"
+  }
 }
 
 resource "azurerm_virtual_network" "example" {
@@ -52,6 +58,9 @@ resource "azurerm_virtual_network" "example" {
   name                = module.naming.virtual_network.name_unique
   resource_group_name = azurerm_resource_group.example.name
   address_space       = ["192.168.0.0/24"]
+  tags = {
+    yor_trace = "d91af018-4b76-46b8-9670-3d20a3b3fd11"
+  }
 }
 
 resource "azurerm_subnet" "example" {
@@ -64,6 +73,9 @@ resource "azurerm_subnet" "example" {
 resource "azurerm_private_dns_zone" "example" {
   name                = local.azurerm_private_dns_zone_resource_name
   resource_group_name = azurerm_resource_group.example.name
+  tags = {
+    yor_trace = "f424630a-92bc-4aea-a4f3-a69ee5fc054f"
+  }
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "example" {
@@ -71,6 +83,9 @@ resource "azurerm_private_dns_zone_virtual_network_link" "example" {
   private_dns_zone_name = azurerm_private_dns_zone.example.name
   resource_group_name   = azurerm_resource_group.example.name
   virtual_network_id    = azurerm_virtual_network.example.id
+  tags = {
+    yor_trace = "7daae8e6-1e31-4060-b267-5036110e29ce"
+  }
 }
 
 resource "azurerm_application_insights" "example_staging" {
@@ -79,6 +94,9 @@ resource "azurerm_application_insights" "example_staging" {
   name                = "${module.naming.application_insights.name_unique}-staging"
   resource_group_name = azurerm_resource_group.example.name
   workspace_id        = azurerm_log_analytics_workspace.example_staging.id
+  tags = {
+    yor_trace = "53b7178f-6999-4d63-ae7b-6d3a0072f041"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example_production" {
@@ -87,6 +105,9 @@ resource "azurerm_log_analytics_workspace" "example_production" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "b1a27d4c-d123-4728-8010-c3aad1277048"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example_staging" {
@@ -95,6 +116,9 @@ resource "azurerm_log_analytics_workspace" "example_staging" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "21019b0b-db2d-4423-ba83-e101d8c62d92"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example_development" {
@@ -103,12 +127,18 @@ resource "azurerm_log_analytics_workspace" "example_development" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "c09bcc99-82c1-4c16-9c86-0044f9d53698"
+  }
 }
 
 resource "azurerm_user_assigned_identity" "user" {
   location            = azurerm_resource_group.example.location
   name                = module.naming.user_assigned_identity.name_unique
   resource_group_name = azurerm_resource_group.example.name
+  tags = {
+    yor_trace = "832f5e63-6b59-479a-9d1d-2756ebec8d3b"
+  }
 }
 
 module "avm_res_web_site" {
